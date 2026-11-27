@@ -29,6 +29,15 @@ void ServerHPCalc(struct BattleSystem *bw, struct BattleStruct *sp)
         sp->damage = sp->battlemon[sp->defence_client].maxhp * -1;
     }
 
+    #ifdef CHEAT_GODMODE
+        if (!IsClientEnemy(bw, sp->defence_client)) {
+            sp->damage = 0;
+        }
+        if (IsClientEnemy(bw, sp->defence_client)) {
+            sp->damage = sp->battlemon[sp->defence_client].maxhp * -1;
+        }
+    #endif
+
     if (sp->damage) {
         eqp = HeldItemHoldEffectGet(sp, sp->defence_client);
         atk = HeldItemAtkGet(sp, sp->defence_client, ATK_CHECK_NORMAL);

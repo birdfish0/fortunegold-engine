@@ -3,6 +3,8 @@
 
 #define GEN_CHAMPIONS 99
 
+// #define CHEAT_GODMODE
+
 #ifdef DEBUG_BATTLE_SCENARIOS
 #define GEN_LATEST GEN_CHAMPIONS
 #else

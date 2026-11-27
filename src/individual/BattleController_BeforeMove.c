@@ -1731,6 +1731,11 @@ BOOL BattlerController_RedirectTarget(struct BattleSystem *bsys, struct BattleSt
 BOOL BattlerController_DecrementPP(struct BattleSystem *bsys, struct BattleStruct *ctx)
 {
     int decreasePP = 1;
+    #ifdef CHEAT_GODMODE
+        if (!IsClientEnemy(bsys, ctx->attack_client)) {
+            decreasePP = 0;
+        }
+    #endif
     int index;
     BOOL needToDecrementPP = TRUE;
 
