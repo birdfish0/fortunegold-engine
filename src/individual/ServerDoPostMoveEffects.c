@@ -1009,6 +1009,31 @@ int LONG_CALL Activate_AdditionalMoveEffects(void *bsys UNUSED, struct BattleStr
             return TRUE;
         }
         break;
+    case MOVE_EFFECT_EARTHCORE_STORM: // fire spin/wrap/infestation
+        if (ctx->attack_client != BATTLER_NONE
+        && (ctx->battlemon[ctx->attack_client].hp != 0)) {
+            int oppL = BATTLER_OPPONENT_SIDE_LEFT(ctx->attack_client);
+            int oppR = BATTLER_OPPONENT_SIDE_RIGHT(ctx->attack_client);
+            int oppO = ctx -> defence_client;
+
+            if (IsValidMoveTarget(ctx, oppL)) {
+                ctx -> defence_client = oppL;
+                ctx->addeffect_type = SIDE_EFFECT_TYPE_MOVE_EFFECT;
+                LoadBattleSubSeqScript(ctx, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_EARTHCORE_STORM);
+            }
+
+            // if (IsValidMoveTarget(ctx, oppR)) {
+            //     ctx -> defence_client = oppR;
+            //     ctx->addeffect_type = SIDE_EFFECT_TYPE_MOVE_EFFECT;
+            //     LoadBattleSubSeqScript(ctx, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_EARTHCORE_STORM);
+            // }
+
+            ctx->next_server_seq_no = ctx->server_seq_no;
+            ctx->server_seq_no = CONTROLLER_COMMAND_RUN_SCRIPT;
+
+            return TRUE;
+        }
+        break;
     case MOVE_EFFECT_STEALTH_ROCK_HIT: // https://discord.com/channels/419213663107416084/1368163973366681712/1392652799686348912
         if (ctx->attack_client != BATTLER_NONE
             && (ctx->battlemon[ctx->attack_client].hp != 0)) {

@@ -27342,6 +27342,10 @@
       },
       {
         "Level": 6,
+        "Move": "MOVE_EARTHCORE_STORM"
+      },
+      {
+        "Level": 6,
         "Move": "MOVE_RAZOR_LEAF"
       },
       {

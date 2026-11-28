@@ -12502,6 +12502,33 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
         .description = "The foe is crushed\\nwith great force.\\nThe attack is more\\npowerful the more HP\\nthe foe has left.",
     },
 
+    [MOVE_EARTHCORE_STORM] = {
+        .names = {
+            .name = "Earthcore Storm",
+            .capsName = "EARTHCORE STORM",
+            .fullName = "Earthcore Storm",
+        },
+        .data = {
+            .effect = MOVE_EFFECT_EARTHCORE_STORM,
+            .split = SPLIT_SPECIAL,
+            .power = 20,
+            .type = TYPE_FIRE,
+            .accuracy = 100,
+            .pp = 5,
+            .effectChance = 0,
+        },
+        .battle = {
+            .target = RANGE_ADJACENT_OPPONENTS,
+            .priority = 0,
+            .flags = FLAG_MIRROR_MOVE | FLAG_PROTECT | FLAG_HIDE_SHADOW,
+        },
+        .contest = {
+            .appeal = APPEAL_SUCCESSIVE,
+            .contestType = CONTEST_TOUGH,
+        },
+        .description = "The foes becomes\\ntrapped within a\\nmaelstrom of fire\\nthat rages for two\\nto five turns.",
+    },
+
     [MOVE_MAGMA_STORM] = {
         .names = {
             .name = "Magma Storm",
@@ -12511,9 +12538,9 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
         .data = {
             .effect = MOVE_EFFECT_BIND_HIT,
             .split = SPLIT_SPECIAL,
-            .power = 100,
+            .power = 20,
             .type = TYPE_FIRE,
-            .accuracy = 75,
+            .accuracy = 100,
             .pp = 5,
             .effectChance = 0,
         },
