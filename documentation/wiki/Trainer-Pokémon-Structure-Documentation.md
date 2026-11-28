@@ -41,7 +41,7 @@ The `trainer_class` field corresponds to the trainer class of the trainer.  This
 `battle_type` determines whether or not the trainer is a double battle.
 - `SINGLE_BATTLE` for single battles.
 - `DOUBLE_BATTLE` for double battles that require a partner NPC in the overworld.  This will also swap over the text entries in the [Trainer Text Table](#trainer-text-table).
-- `NO_PARTNER_DOUBLE_BATTLE` defines a double battle trainer that does not need to have a partner NPC in the overworld.  Note that it does not swap over the text entries in the overworld, but the battle entries need to use `TEXT_DOUBLE_DEFEATED_IN_BATTLE_1` to show in battle messages.
+- `NO_PARTNER_DOUBLE_BATTLE` defines a double battle trainer that does not need to have a partner NPC in the overworld.  Note that it does not swap over the text entries in the overworld, but the battle entries need to use `TRMSG_DBL_LOSE_1` to show in battle messages.
 
 ### New Trainer Pokémon Structure Documentation
 Trainers have both a data entry that specifies details about the trainer itself and a file that details the party that they have.  This page will detail the structure of the file that the party takes.
@@ -383,7 +383,7 @@ trainerdata TRAINER_JUAN_1, "Juan"
 ```
 
 ### Trainer Text Table
-Trainer text is built through the file at [``armips/data/trainers/trainertext.s``](https://github.com/BluRosie/hg-engine/blob/main/armips/data/trainers/trainertext.s).
+Trainer text is built through the file at [``data/Trainers.c``](https://github.com/BluRosie/hg-engine/blob/main/armips/data/trainers/trainertext.s).
 
 The original structure is very strange.  There is a text lookup table, and a text entry table.
 
@@ -406,56 +406,82 @@ In making this dynamically editable, I chose to put the text string in the final
 There are a number of contexts:
 
 ```thumb
-TEXT_NOTICE_IN_OVERWORLD equ 0
-TEXT_DEFEATED_IN_BATTLE equ 1
-TEXT_DEFEATED_IN_OVERWORLD equ 2
-TEXT_DOUBLE_NOTICE_IN_OVERWORLD_1 equ 3
-TEXT_DOUBLE_DEFEATED_IN_BATTLE_1 equ 4
-TEXT_DOUBLE_DEFEATED_IN_OVERWORLD_1 equ 5
-TEXT_DOUBLE_ONLY_1_POKEMON_1 equ 6
-TEXT_DOUBLE_NOTICE_IN_OVERWORLD_2 equ 7
-TEXT_DOUBLE_DEFEATED_IN_BATTLE_2 equ 8
-TEXT_DOUBLE_DEFEATED_IN_OVERWORLD_2 equ 9
-TEXT_DOUBLE_ONLY_1_POKEMON_2 equ 10
-TEXT_LAST_MON_CRITICAL equ 15
-TEXT_LAST_MON_SENT_OUT equ 16
-TEXT_REMATCH_IN_OVERWORLD equ 17
-TEXT_REMATCH_IN_OVERWORLD_DOUBLE_1 equ 18
-TEXT_REMATCH_IN_OVERWORLD_DOUBLE_2 equ 19
+#define TRMSG_INTRO                     0
+#define TRMSG_LOSE                      1
+#define TRMSG_AFTER                     2
+#define TRMSG_DBL_INTRO_1               3
+#define TRMSG_DBL_LOSE_1                4
+#define TRMSG_DBL_AFTER_1               5
+#define TRMSG_DBL_1POKE_1               6
+#define TRMSG_DBL_INTRO_2               7
+#define TRMSG_DBL_LOSE_2                8
+#define TRMSG_DBL_AFTER_2               9
+#define TRMSG_DBL_1POKE_2               10
+#define TRMSG_HIT_POKE_FIRST_TIME       13
+#define TRMSG_CURRENT_POKE_HALF         14
+#define TRMSG_LAST_POKE                 15
+#define TRMSG_LAST_POKE_HALF            16
+#define TRMSG_PHONE_REMATCH_INTRO       17
+#define TRMSG_PHONE_REMATCH_DBL_INTRO_1 18
+#define TRMSG_PHONE_REMATCH_DBL_INTRO_2 19
+#define TRMSG_WIN                       20
+```
+
+```thumb
+TRMSG_INTRO equ 0
+TRMSG_LOSE equ 1
+TRMSG_AFTER equ 2
+TRMSG_DBL_INTRO_1 equ 3
+TRMSG_DBL_LOSE_1 equ 4
+TRMSG_DBL_AFTER_1 equ 5
+TRMSG_DBL_1POKE_1 equ 6
+TRMSG_DBL_INTRO_2 equ 7
+TRMSG_DBL_LOSE_2 equ 8
+TRMSG_DBL_AFTER_2 equ 9
+TRMSG_DBL_1POKE_2 equ 10
+
+// new: TRMSG_HIT_POKE_FIRST_TIME
+// new: TRMSG_CURRENT_POKE_HALF
+
+TRMSG_LAST_POKE_HALF equ 16
+TRMSG_LAST_POKE equ 15
+TRMSG_PHONE_REMATCH_INTRO equ 17
+TRMSG_PHONE_REMATCH_DBL_INTRO_1 equ 18
+TRMSG_PHONE_REMATCH_DBL_INTRO_2 equ 19
 TEXT_PLAYER_LOSES equ 20
 ```
 
-`TEXT_NOTICE_IN_OVERWORLD` is the message that is displayed when the trainer first notices you in the overworld.
+`TRMSG_INTRO` is the message that is displayed when the trainer first notices you in the overworld.
 
-`TEXT_DEFEATED_IN_BATTLE` is the message that is displayed when the trainer is defeated in the battle.
+`TRMSG_LOSE` is the message that is displayed when the trainer is defeated in the battle.
 
-`TEXT_DEFEATED_IN_OVERWORLD` is the message that is displayed after the trainer is defeated in the overworld.
+`TRMSG_AFTER` is the message that is displayed after the trainer is defeated in the overworld.
 
-`TEXT_DOUBLE_NOTICE_IN_OVERWORLD_1` is the message that is displayed when the first person of a doubles pair first notices you in the overworld.
+`TRMSG_DBL_INTRO_1` is the message that is displayed when the first person of a doubles pair first notices you in the overworld.
 
-`TEXT_DOUBLE_DEFEATED_IN_BATTLE_1` is the message that is displayed when the first person of a doubles pair is defeated in battle.
+`TRMSG_DBL_LOSE_1` is the message that is displayed when the first person of a doubles pair is defeated in battle.
 
-`TEXT_DOUBLE_DEFEATED_IN_OVERWORLD_1` is the message that is displayed after the first person of a doubles pair is defeated in the overworld.
+`TRMSG_DBL_AFTER_1` is the message that is displayed after the first person of a doubles pair is defeated in the overworld.
 
-`TEXT_DOUBLE_ONLY_1_POKEMON_1` is the message that is displayed in battle when the first person of a doubles pair only has one Pokémon.
+`TRMSG_DBL_1POKE_1` is the message that is displayed in battle when the first person of a doubles pair only has one Pokémon.
 
-`TEXT_DOUBLE_NOTICE_IN_OVERWORLD_2` is the message that is displayed when the second person of a doubles pair first notices you in the overworld.
+`TRMSG_DBL_INTRO_2` is the message that is displayed when the second person of a doubles pair first notices you in the overworld.
 
-`TEXT_DOUBLE_DEFEATED_IN_BATTLE_2` is the message that is displayed when the second person of a doubles pair is defeated in battle by.
+`TRMSG_DBL_LOSE_2` is the message that is displayed when the second person of a doubles pair is defeated in battle by.
 
-`TEXT_DOUBLE_DEFEATED_IN_OVERWORLD_2` is the message that is displayed after the second person of a doubles pair is defeated in the overworld.
+`TRMSG_DBL_AFTER_2` is the message that is displayed after the second person of a doubles pair is defeated in the overworld.
 
-`TEXT_DOUBLE_ONLY_1_POKEMON_2` is the message that is displayed in battle when the second person of a doubles pair only has one Pokémon.
+`TRMSG_DBL_1POKE_2` is the message that is displayed in battle when the second person of a doubles pair only has one Pokémon.
 
-`TEXT_LAST_MON_CRITICAL` is the message that is displayed when the last Pokémon a trainer is battling with has low HP.  There is no equivalent for doubles.
+`TRMSG_LAST_POKE_HALF` is the message that is displayed when the last Pokémon a trainer is battling with has low HP.  There is no equivalent for doubles.
 
-`TEXT_LAST_MON_SENT_OUT` is the message that is displayed when the last Pokémon is sent out in battle.
+`TRMSG_LAST_POKE` is the message that is displayed when the last Pokémon is sent out in battle.
 
-`TEXT_REMATCH_IN_OVERWORLD` is the message that is displayed when approaching a trainer for a rematch.
+`TRMSG_PHONE_REMATCH_INTRO` is the message that is displayed when approaching a trainer for a rematch.
 
-`TEXT_REMATCH_IN_OVERWORLD_DOUBLE_1` is the message that is displayed when approaching the first person of a doubles pair for a rematch in the overworld.
+`TRMSG_PHONE_REMATCH_DBL_INTRO_1` is the message that is displayed when approaching the first person of a doubles pair for a rematch in the overworld.
 
-`TEXT_REMATCH_IN_OVERWORLD_DOUBLE_2` is the message that is displayed when approaching the second person of a doubles pair for a rematch in the overworld.
+`TRMSG_PHONE_REMATCH_DBL_INTRO_2` is the message that is displayed when approaching the second person of a doubles pair for a rematch in the overworld.
 
 `TEXT_PLAYER_LOSES` is the message that is displayed in battle before whiteout when the player loses.  There is no equivalent for doubles.
 
@@ -465,31 +491,31 @@ The string is then placed after all that with quotes.  An example few entries:
 
 ```thumb
 _1860: // Trainer 679
-    trainertextentry 679, TEXT_NOTICE_IN_OVERWORLD, "Oh, you are a cute little Trainer!\nWhy don’t you battle me?\r"
-    trainertextentry 679, TEXT_DEFEATED_IN_BATTLE, "You’re good...\n"
-    trainertextentry 679, TEXT_DEFEATED_IN_OVERWORLD, "Oh, I’ve learned something. There are\npeople like you out there who are very\fskilled even though they’re young...\n"
+    trainertextentry 679, TRMSG_INTRO, "Oh, you are a cute little Trainer!\nWhy don’t you battle me?\r"
+    trainertextentry 679, TRMSG_LOSE, "You’re good...\n"
+    trainertextentry 679, TRMSG_AFTER, "Oh, I’ve learned something. There are\npeople like you out there who are very\fskilled even though they’re young...\n"
 
 _186C: // Trainer 680
-    trainertextentry 680, TEXT_NOTICE_IN_OVERWORLD, "Hey hey there, you young Trainer!\nWon’t you battle with me?\r"
-    trainertextentry 680, TEXT_DEFEATED_IN_BATTLE, "Wow, you’re strong...\n"
-    trainertextentry 680, TEXT_DEFEATED_IN_OVERWORLD, "You...\nI wonder what your future holds...\n"
+    trainertextentry 680, TRMSG_INTRO, "Hey hey there, you young Trainer!\nWon’t you battle with me?\r"
+    trainertextentry 680, TRMSG_LOSE, "Wow, you’re strong...\n"
+    trainertextentry 680, TRMSG_AFTER, "You...\nI wonder what your future holds...\n"
 ```
 
-These are the beauties right before Ecruteak.  The single-message exclusive contexts will never be displayed for multi battles.  It appears like the `TEXT_LAST_MON_CRITICAL` and `TEXT_LAST_MON_SENT_OUT` contexts are not checked for in normal trainer battles as well, may just be for scripted battles or something.
+These are the beauties right before Ecruteak.  The single-message exclusive contexts will never be displayed for multi battles.  It appears like the `TRMSG_LAST_POKE_HALF` and `TRMSG_LAST_POKE` contexts are not checked for in normal trainer battles as well, may just be for scripted battles or something.
 
 If you want to add text displayed when there is only one Pokémon left, it needs to be added after the other entries:
 
 ```thumb
 _1860: // Trainer 679
-    trainertextentry 679, TEXT_NOTICE_IN_OVERWORLD, "Oh, you are a cute little Trainer!\nWhy don’t you battle me?\r"
-    trainertextentry 679, TEXT_DEFEATED_IN_BATTLE, "You’re good...\n"
-    trainertextentry 679, TEXT_DEFEATED_IN_OVERWORLD, "Oh, I’ve learned something. There are\npeople like you out there who are very\fskilled even though they’re young...\n"
-    trainertextentry 679, TEXT_LAST_MON_SENT_OUT, "How can you do this\nto my Pokémon?"
+    trainertextentry 679, TRMSG_INTRO, "Oh, you are a cute little Trainer!\nWhy don’t you battle me?\r"
+    trainertextentry 679, TRMSG_LOSE, "You’re good...\n"
+    trainertextentry 679, TRMSG_AFTER, "Oh, I’ve learned something. There are\npeople like you out there who are very\fskilled even though they’re young...\n"
+    trainertextentry 679, TRMSG_LAST_POKE, "How can you do this\nto my Pokémon?"
 
 _186C: // Trainer 680
-    trainertextentry 680, TEXT_NOTICE_IN_OVERWORLD, "This is a test message.\nHappy hacking!\r"
-    trainertextentry 680, TEXT_DEFEATED_IN_BATTLE, "Wow, you’re strong...\n"
-    trainertextentry 680, TEXT_DEFEATED_IN_OVERWORLD, "You...\nI wonder what your future holds...\n"
+    trainertextentry 680, TRMSG_INTRO, "This is a test message.\nHappy hacking!\r"
+    trainertextentry 680, TRMSG_LOSE, "Wow, you’re strong...\n"
+    trainertextentry 680, TRMSG_AFTER, "You...\nI wonder what your future holds...\n"
 ```
 
 After inserting that entry, the text lookup table is automatically recompiled and adjusted for the new entry.  The text lookup table is at the bottom of the file, and there is no need to edit it unless you are repurposing any of the dummy trainers.  In that case, you can replace their entry in the text lookup table with a new label and add it to the text entry table just fine.  For dumping convenience, the current text lookup table's labels are just the offsets.
