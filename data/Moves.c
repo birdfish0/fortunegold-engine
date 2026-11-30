@@ -12511,9 +12511,9 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
         .data = {
             .effect = MOVE_EFFECT_EARTHCORE_STORM,
             .split = SPLIT_SPECIAL,
-            .power = 20,
+            .power = 100,
             .type = TYPE_FIRE,
-            .accuracy = 100,
+            .accuracy = 75,
             .pp = 5,
             .effectChance = 0,
         },
